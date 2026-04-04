@@ -6,11 +6,13 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ToggleButton;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,12 +24,10 @@ import org.w3c.dom.Text;
 
 public class MainActivity extends AppCompatActivity {
 
+    Button simplebtn;
+    ToggleButton togglebtn;
+    ImageButton imgbtn;
 
-    TextView gendertext,hobbiestext;
-    RadioGroup rggroup;
-    RadioButton rgmale,rgfemale;
-    CheckBox chksp,chkch,chkm;
-    Button btnshow,count;
 
 
     @Override
@@ -41,58 +41,37 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        gendertext = findViewById(R.id.gender);
-        hobbiestext = findViewById(R.id.h);
-        rggroup = findViewById(R.id.rrgender);
-        rgmale = findViewById(R.id.rgmale);
-        rgfemale = findViewById(R.id.rgfemale);
-        chksp = findViewById(R.id.sport);
-        chkch = findViewById(R.id.chess);
-        chkm = findViewById(R.id.music);
-        btnshow =findViewById(R.id.show);
-        count = findViewById(R.id.count);
+        simplebtn = findViewById(R.id.normalbtn);
+        togglebtn = findViewById(R.id.togglebtn);
+        imgbtn = findViewById(R.id.imagebtn);
 
-        btnshow.setOnClickListener(new View.OnClickListener() {
+
+        simplebtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String Selected = "Selected:";
-                if(rgmale.isChecked()){
-                    Selected += "Male";
-                }
-                if(rgfemale.isChecked()){
-                    Selected += "Female";
-                }
-
-                if(chkch.isChecked()){
-                    Selected += "Chess";
-                }
-                if(chkm.isChecked()){
-                    Selected += "Music";
-                }
-                if (chksp.isChecked()){
-                    Selected += "Sports";
-                }
-                Toast.makeText(MainActivity.this,Selected,Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this,"This is the normal Button!",Toast.LENGTH_LONG).show();
             }
-
         });
 
-        count.setOnClickListener(new View.OnClickListener() {
+
+        imgbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                int c = 0;
-                if(chksp.isChecked()){
-                    c++;
-                }
-                if(chkch.isChecked()) { 
-                    c++;
-                }                                                                                           
-                if(chkm.isChecked()){
-                    c++;
-                }
-                Toast.makeText(MainActivity.this,"Total selcted:" +c,Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this,"This is a Image Button!",Toast.LENGTH_LONG).show();
             }
         });
+
+        togglebtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(togglebtn.isChecked()) {
+                    Toast.makeText(MainActivity.this, "This is a Toggle Button in ON State!", Toast.LENGTH_LONG).show();
+                }else{
+                    Toast.makeText(MainActivity.this,"This is a Toggle Button in OFF State!",Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
 
 
     }
