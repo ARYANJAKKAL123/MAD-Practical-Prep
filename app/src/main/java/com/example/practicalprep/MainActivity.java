@@ -24,10 +24,10 @@ import org.w3c.dom.Text;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button simplebtn;
-    ToggleButton togglebtn;
-    ImageButton imgbtn;
-
+    Button btn;
+    RadioButton rb1,rb2;
+    RadioGroup rg;
+    CheckBox check1,check2;
 
 
     @Override
@@ -41,37 +41,39 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        simplebtn = findViewById(R.id.normalbtn);
-        togglebtn = findViewById(R.id.togglebtn);
-        imgbtn = findViewById(R.id.imagebtn);
+        btn = findViewById(R.id.submit);
+        rb1 = findViewById(R.id.rb1);
+        rb2 = findViewById(R.id.rb2);
+        rg = findViewById(R.id.rggroup);
+        check1 = findViewById(R.id.check1);
+        check2 = findViewById(R.id.check2);
 
 
-        simplebtn.setOnClickListener(new View.OnClickListener() {
+        btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(MainActivity.this,"This is the normal Button!",Toast.LENGTH_LONG).show();
+                    String result = "";
+
+                    if(check1.isChecked()){
+                        result += "Vada Pav\n";
+                    }
+                    if(check2.isChecked()){
+                        result += "Mandi\n";
+                    }
+
+
+                    int selectedId = rg.getCheckedRadioButtonId();
+                    RadioButton selectedradio = findViewById(selectedId);
+
+                    if(selectedradio != null){
+                        result += selectedradio.getText();
+                    }
+                    Toast.makeText(MainActivity.this, result, Toast.LENGTH_SHORT).show();
+
+
+
             }
         });
-
-
-        imgbtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this,"This is a Image Button!",Toast.LENGTH_LONG).show();
-            }
-        });
-
-        togglebtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if(togglebtn.isChecked()) {
-                    Toast.makeText(MainActivity.this, "This is a Toggle Button in ON State!", Toast.LENGTH_LONG).show();
-                }else{
-                    Toast.makeText(MainActivity.this,"This is a Toggle Button in OFF State!",Toast.LENGTH_LONG).show();
-                }
-            }
-        });
-
 
 
     }

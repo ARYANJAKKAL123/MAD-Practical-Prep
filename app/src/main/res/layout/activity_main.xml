@@ -9,23 +9,43 @@
     tools:context=".MainActivity">
 
 
+    <CheckBox
+        android:id="@+id/check1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Vada Pav"/>
+
+    <CheckBox
+        android:id="@+id/check2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Mandi"/>
+
+
+    <RadioGroup
+        android:id="@+id/rggroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+
+        <RadioButton
+            android:id="@+id/rb1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cash"/>
+
+        <RadioButton
+            android:id="@+id/rb2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="UPI"/>
+
+    </RadioGroup>
+
     <Button
-        android:id="@+id/normalbtn"
+        android:id="@+id/submit"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Normal Button!"/>
+        android:text="Submit"/>
 
-    <ImageButton
-        android:id="@+id/imagebtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/ic_launcher_foreground" />
-
-    <ToggleButton
-        android:id="@+id/togglebtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textOn="On!"
-        android:textOff="Off!"/>
-
-</LinearLayout>
+  </LinearLayout>
