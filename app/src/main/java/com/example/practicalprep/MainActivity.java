@@ -7,6 +7,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ProgressBar;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.SeekBar;
@@ -24,10 +25,8 @@ import org.w3c.dom.Text;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button btn;
-    RadioButton rb1,rb2;
-    RadioGroup rg;
-    CheckBox check1,check2;
+        ProgressBar pb;
+        Button btn;
 
 
     @Override
@@ -41,37 +40,35 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        btn = findViewById(R.id.submit);
-        rb1 = findViewById(R.id.rb1);
-        rb2 = findViewById(R.id.rb2);
-        rg = findViewById(R.id.rggroup);
-        check1 = findViewById(R.id.check1);
-        check2 = findViewById(R.id.check2);
-
+        pb =findViewById(R.id.progressbar);
+        btn = findViewById(R.id.startbtn);
 
         btn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                    String result = "";
 
-                    if(check1.isChecked()){
-                        result += "Vada Pav\n";
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+
+                        for(int i=0;i<=100;i++){
+                            int progress=i;
+
+                            runOnUiThread(new Runnable() {
+                                @Override
+                                public void run() {
+                                    pb.setProgress(progress);
+                                }
+                            });
+
+                            try{
+                                Thread.sleep(100);
+                            }catch (InterruptedException e){
+                                e.printStackTrace();
+                            }
+                        }
                     }
-                    if(check2.isChecked()){
-                        result += "Mandi\n";
-                    }
-
-
-                    int selectedId = rg.getCheckedRadioButtonId();
-                    RadioButton selectedradio = findViewById(selectedId);
-
-                    if(selectedradio != null){
-                        result += selectedradio.getText();
-                    }
-                    Toast.makeText(MainActivity.this, result, Toast.LENGTH_SHORT).show();
-
-
-
+                }).start();
             }
         });
 

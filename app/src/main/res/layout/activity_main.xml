@@ -8,44 +8,16 @@
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
-
-    <CheckBox
-        android:id="@+id/check1"
-        android:layout_width="wrap_content"
+    <ProgressBar
+        android:id="@+id/progressbar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Vada Pav"/>
-
-    <CheckBox
-        android:id="@+id/check2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Mandi"/>
-
-
-    <RadioGroup
-        android:id="@+id/rggroup"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-
-
-        <RadioButton
-            android:id="@+id/rb1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Cash"/>
-
-        <RadioButton
-            android:id="@+id/rb2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="UPI"/>
-
-    </RadioGroup>
+        style="?android:attr/progressBarStyleHorizontal"
+        android:max="100"/>
 
     <Button
-        android:id="@+id/submit"
+        android:id="@+id/startbtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Submit"/>
-
+        android:text="Start"/>
   </LinearLayout>
