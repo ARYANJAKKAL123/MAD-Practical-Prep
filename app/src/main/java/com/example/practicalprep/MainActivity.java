@@ -1,94 +1,66 @@
 package com.example.practicalprep;
 
-import android.content.Context;
+import android.Manifest;
 import android.content.Intent;
-import android.health.connect.datatypes.ActiveCaloriesBurnedRecord;
-import android.net.wifi.WifiManager;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Settings;
-import android.view.LayoutInflater;
+import android.provider.MediaStore;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.ImageButton;
-import android.widget.ProgressBar;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
-import android.widget.SeekBar;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.ToggleButton;
+import android.widget.VideoView;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import org.w3c.dom.Text;
-
 public class MainActivity extends AppCompatActivity {
 
-
-    Button wifion,wifioff,wifiCheck;
-
-    WifiManager wifiManager;
-
+    EditText et;
+    Button btn;
+    TextView t;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-                wifion = findViewById(R.id.wifiON);
-                wifioff = findViewById(R.id.wifioff);
-                wifiCheck = findViewById(R.id.wificheck);
-                wifiManager = (WifiManager) getSystemService(Context.WIFI_SERVICE);
 
-                wifion.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
+            et = findViewById(R.id.etc);
+            btn = findViewById(R.id.btnc);
+            t = findViewById(R.id.text);
 
-                        if(wifiManager.isWifiEnabled()){
-                            Toast.makeText(MainActivity.this,"The WiFi is Already Up",Toast.LENGTH_LONG).show();
-                        }else{
-                            startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
+            btn.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    String currentTemp = et.getText().toString();
 
-                        }
+                    if(currentTemp.isEmpty()){
+                        Toast.makeText(MainActivity.this,"Please Enter  A Value",Toast.LENGTH_LONG).show();
+                    }else{
+                        double temp = Double.parseDouble(currentTemp);
+                        double faranite = (temp * 9.0/5.0) + 32;
+                        t.setText(String.valueOf(faranite + "°F"));
                     }
-                });
-
-                wifioff.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                            if(!wifiManager.isWifiEnabled()){
-                                Toast.makeText(MainActivity.this,"The WiFi is Aleardy Down",Toast.LENGTH_LONG).show();
-                            }else{
-
-                                startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
-                            }
-
-                    }
-                });
-
-                wifiCheck.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                         if(wifiManager.isWifiEnabled()){
-                             Toast.makeText(MainActivity.this,"The WiFi is UP",Toast.LENGTH_LONG).show();
-                         }else{
-                             Toast.makeText(MainActivity.this,"The WiFi is Down",Toast.LENGTH_LONG).show();
-                         }
-                    }
-                });
-
+                }
+            });
 
     }
 }
+
