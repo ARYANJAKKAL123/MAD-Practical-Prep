@@ -9,50 +9,42 @@
     tools:context=".MainActivity"
     android:gravity="center_horizontal">
 
-
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Converter Application"
-        android:textSize="40dp"
+        android:text="Timer Application"
+        android:textSize="30sp"
         android:textStyle="bold"
-        android:layout_marginTop="10dp"
-        android:textColor="#F32D"/>
+        android:gravity="center"
+        android:layout_marginTop="20dp"/>
 
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Enter the Temp in Celcius"
-        android:layout_marginTop="50dp"
-        android:textSize="25dp"
-        android:textStyle="bold"/>
-
-    <EditText
-        android:id="@+id/etc"
+        android:id="@+id/timer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textSize="40sp"
+        android:layout_marginTop="40dp"
+        android:text="10"
         android:textAlignment="center"
-        android:padding="10dp"
-        android:layout_marginTop="10dp"
-        android:inputType="number"
         />
 
     <Button
-        android:id="@+id/btnc"
+        android:id="@+id/start"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
-        android:backgroundTint="@color/black"
-        android:text="Convert"
-        android:textStyle="bold"/>
-
-    <TextView
-        android:id="@+id/text"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="40dp"
+        android:text="Start"
         android:textStyle="bold"
-        android:text=""
-        android:textSize="30sp"
-        android:textAlignment="center"/>
-  </LinearLayout>
+        android:backgroundTint="@color/black"/>
+
+    <Button
+        android:id="@+id/reset"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:text="Reset"
+        android:textStyle="bold"
+        android:backgroundTint="@color/black"/>
+
+</LinearLayout>

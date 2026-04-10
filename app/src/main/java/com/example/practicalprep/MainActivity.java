@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.provider.MediaStore;
 import android.view.View;
 import android.widget.Button;
@@ -26,9 +27,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    EditText et;
-    Button btn;
-    TextView t;
+    TextView t1;
+    Button btnstart,btnreset;
+    CountDownTimer timer;
+    boolean timerrunning = false;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,25 +45,55 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-            et = findViewById(R.id.etc);
-            btn = findViewById(R.id.btnc);
-            t = findViewById(R.id.text);
+        t1 = findViewById(R.id.timer);
+        btnstart = findViewById(R.id.start);
+        btnreset = findViewById(R.id.reset);
 
-            btn.setOnClickListener(new View.OnClickListener() {
+            btnstart.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    String currentTemp = et.getText().toString();
 
-                    if(currentTemp.isEmpty()){
-                        Toast.makeText(MainActivity.this,"Please Enter  A Value",Toast.LENGTH_LONG).show();
-                    }else{
-                        double temp = Double.parseDouble(currentTemp);
-                        double faranite = (temp * 9.0/5.0) + 32;
-                        t.setText(String.valueOf(faranite + "°F"));
+                    if(timerrunning){
+
                     }
+                    int currenttime = Integer.parseInt(t1.getText().toString());
+
+                    if(currenttime == 0){
+                        Toast.makeText(MainActivity.this,"Press Reset First",Toast.LENGTH_LONG).show();
+                    }
+
+                    startTimer(currenttime);
                 }
             });
 
+            btnreset.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if(timer != null){
+                        timer.cancel();
+                        timerrunning = false;
+                        t1.setText("10");
+                    }
+                }
+            });
+    }
+    private void startTimer(int sec){
+        timerrunning = true;
+
+        timer = new CountDownTimer(sec * 1000,1000) {
+            @Override
+            public void onFinish() {
+                timerrunning = false;
+                t1.setText("0");
+                Toast.makeText(MainActivity.this,"Timer Finished",Toast.LENGTH_LONG).show();
+            }
+
+            @Override
+            public void onTick(long millisUntilFinished) {
+                long secleft = millisUntilFinished / 1000;
+                t1.setText(String.valueOf(secleft));
+            }
+        }.start();
     }
 }
 
