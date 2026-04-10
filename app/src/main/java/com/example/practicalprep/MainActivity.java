@@ -1,7 +1,11 @@
 package com.example.practicalprep;
 
+import android.content.Context;
+import android.content.Intent;
 import android.health.connect.datatypes.ActiveCaloriesBurnedRecord;
+import android.net.wifi.WifiManager;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -27,10 +31,10 @@ import org.w3c.dom.Text;
 
 public class MainActivity extends AppCompatActivity {
 
-    EditText etname, etemail, etphone;
-    RadioGroup rg;
-    RadioButton male,female;
-    Button btn;
+
+    Button wifion,wifioff,wifiCheck;
+
+    WifiManager wifiManager;
 
 
     @Override
@@ -43,62 +47,47 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+                wifion = findViewById(R.id.wifiON);
+                wifioff = findViewById(R.id.wifioff);
+                wifiCheck = findViewById(R.id.wificheck);
+                wifiManager = (WifiManager) getSystemService(Context.WIFI_SERVICE);
 
-        etname =findViewById(R.id.etname);
-        etemail =findViewById(R.id.etemail);
-        etphone =findViewById(R.id.etphone);
-        rg = findViewById(R.id.radiogr);
-        male = findViewById(R.id.male);
-        female = findViewById(R.id.Female);
-        btn = findViewById(R.id.btnregister);
+                wifion.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
 
-        btn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String name = etname.getText().toString();
-                String email = etemail.getText().toString();
-                String phone = etphone.getText().toString();
+                        if(wifiManager.isWifiEnabled()){
+                            Toast.makeText(MainActivity.this,"The WiFi is Already Up",Toast.LENGTH_LONG).show();
+                        }else{
+                            startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
 
-                int selectedId = rg.getCheckedRadioButtonId();
+                        }
+                    }
+                });
 
-                String Gender="";
+                wifioff.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                            if(!wifiManager.isWifiEnabled()){
+                                Toast.makeText(MainActivity.this,"The WiFi is Aleardy Down",Toast.LENGTH_LONG).show();
+                            }else{
 
-                if(selectedId != -1){
-                    RadioButton selbtn = findViewById(selectedId);
-                    Gender = selbtn.getText().toString();
-                }
+                                startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
+                            }
 
-                if(name.isEmpty()){
-                    Toast.makeText(MainActivity.this,"Please Enter Name",Toast.LENGTH_LONG).show();
-                }
-                if(email.isEmpty()){
-                    Toast.makeText(MainActivity.this,"Please Enter Email",Toast.LENGTH_LONG).show();
-                }
-                if(phone.isEmpty()){
-                    Toast.makeText(MainActivity.this,"Please Enter Phone Number",Toast.LENGTH_LONG).show();
-                }
+                    }
+                });
 
-                if(Gender.isEmpty()){
-                    Toast.makeText(MainActivity.this,"Please Select Gender",Toast.LENGTH_LONG).show();
-
-                }
-
-                LayoutInflater inflater = getLayoutInflater();
-                 View  custom_toast_view = inflater.inflate(R.layout.custom_toast,null );
-
-                    TextView toasttitle = custom_toast_view.findViewById(R.id.toasttitle);
-                    TextView toastmsg = custom_toast_view.findViewById(R.id.toastmsg);
-
-                    toasttitle.setText("Welcome" + name + "!");
-                    toastmsg.setText("Email:" + email + "\nPhone:" + phone + "\nGender:" + Gender);
-
-                    Toast customToast = new Toast(MainActivity.this);
-                    customToast.setDuration(Toast.LENGTH_LONG);
-                    customToast.setView(custom_toast_view);
-                    customToast.show();
-
-            }
-        });
+                wifiCheck.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                         if(wifiManager.isWifiEnabled()){
+                             Toast.makeText(MainActivity.this,"The WiFi is UP",Toast.LENGTH_LONG).show();
+                         }else{
+                             Toast.makeText(MainActivity.this,"The WiFi is Down",Toast.LENGTH_LONG).show();
+                         }
+                    }
+                });
 
 
     }
