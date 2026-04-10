@@ -1,9 +1,11 @@
 package com.example.practicalprep;
 
 import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -27,11 +29,10 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    TextView t1;
-    Button btnstart,btnreset;
-    CountDownTimer timer;
-    boolean timerrunning = false;
 
+        TextView t1;
+        Button btnsi,btnnor;
+        AudioManager audioManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,55 +46,30 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        t1 = findViewById(R.id.timer);
-        btnstart = findViewById(R.id.start);
-        btnreset = findViewById(R.id.reset);
+        t1 = findViewById(R.id.state);
+        btnsi = findViewById(R.id.silent);
+        btnnor = findViewById(R.id.normal);
 
-            btnstart.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
+        audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
 
-                    if(timerrunning){
 
-                    }
-                    int currenttime = Integer.parseInt(t1.getText().toString());
-
-                    if(currenttime == 0){
-                        Toast.makeText(MainActivity.this,"Press Reset First",Toast.LENGTH_LONG).show();
-                    }
-
-                    startTimer(currenttime);
-                }
-            });
-
-            btnreset.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    if(timer != null){
-                        timer.cancel();
-                        timerrunning = false;
-                        t1.setText("10");
-                    }
-                }
-            });
-    }
-    private void startTimer(int sec){
-        timerrunning = true;
-
-        timer = new CountDownTimer(sec * 1000,1000) {
+        btnsi.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onFinish() {
-                timerrunning = false;
-                t1.setText("0");
-                Toast.makeText(MainActivity.this,"Timer Finished",Toast.LENGTH_LONG).show();
+            public void onClick(View v) {
+                audioManager.setRingerMode(AudioManager.RINGER_MODE_SILENT);
+                t1.setText("Mode: Silent");
+                Toast.makeText(MainActivity.this, "Silent Mode", Toast.LENGTH_LONG).show();
             }
+        });
 
+        btnnor.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onTick(long millisUntilFinished) {
-                long secleft = millisUntilFinished / 1000;
-                t1.setText(String.valueOf(secleft));
+            public void onClick(View v) {
+                audioManager.setRingerMode(AudioManager.RINGER_MODE_NORMAL);
+                t1.setText("Mode: Normal");
+                Toast.makeText(MainActivity.this, "Normal Mode", Toast.LENGTH_LONG).show();
             }
-        }.start();
+        });
     }
 }
 
