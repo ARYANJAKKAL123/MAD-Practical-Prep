@@ -1,38 +1,27 @@
 package com.example.practicalprep;
 
-import android.Manifest;
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.graphics.Bitmap;
-import android.media.AudioManager;
-import android.net.Uri;
+import android.content.ContentValues;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
-import android.os.CountDownTimer;
-import android.provider.MediaStore;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.VideoView;
 
 import androidx.activity.EdgeToEdge;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
-
-        TextView t1;
-        Button btnsi,btnnor;
-        AudioManager audioManager;
+    EditText etRoll, etName, etBranch, etMarks, etPer, etSerachRoll;
+    Button btnAdd, btnSearch, btnDelete;
+    DatabaseHelper helper;
+    SQLiteDatabase db;
+    TextView resulttt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,30 +35,89 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        t1 = findViewById(R.id.state);
-        btnsi = findViewById(R.id.silent);
-        btnnor = findViewById(R.id.normal);
+        etRoll = findViewById(R.id.etRoll);
+        etName = findViewById(R.id.etName);
+        etBranch = findViewById(R.id.etBranch);
+        etMarks = findViewById(R.id.etMarks);
+        etPer = findViewById(R.id.etPer);
+        etSerachRoll = findViewById(R.id.etSearchRoll);
+        btnAdd = findViewById(R.id.btnAddStudent);
+        btnSearch = findViewById(R.id.btnSearch);
+        btnDelete = findViewById(R.id.btnDelete);
 
-        audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+        helper = new DatabaseHelper(this);
+        db = helper.getWritableDatabase();
 
-
-        btnsi.setOnClickListener(new View.OnClickListener() {
+        btnAdd.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                audioManager.setRingerMode(AudioManager.RINGER_MODE_SILENT);
-                t1.setText("Mode: Silent");
-                Toast.makeText(MainActivity.this, "Silent Mode", Toast.LENGTH_LONG).show();
+            public void onClick(View view) {
+                try {
+                    int roll = Integer.parseInt(etRoll.getText().toString());
+                    String name = etName.getText().toString();
+                    String branch = etBranch.getText().toString();
+                    int marks = Integer.parseInt(etMarks.getText().toString());
+                    float per = Float.parseFloat(etPer.getText().toString());
+
+                    ContentValues cval = new ContentValues();
+                    cval.put(DatabaseHelper.COL_ROLL, roll);
+                    cval.put(DatabaseHelper.COL_NAME, name);
+                    cval.put(DatabaseHelper.COL_BRANCH, branch);
+                    cval.put(DatabaseHelper.COL_MARKS, marks);
+                    cval.put(DatabaseHelper.COL_PER, per);
+
+                    long l = db.insert(DatabaseHelper.TABLE_NAME, null, cval);
+                    if (l > 0) {
+                        Toast.makeText(MainActivity.this, "Row inserted", Toast.LENGTH_LONG).show();
+                    }
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                }
             }
         });
 
-        btnnor.setOnClickListener(new View.OnClickListener() {
+        btnSearch.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View v) {
-                audioManager.setRingerMode(AudioManager.RINGER_MODE_NORMAL);
-                t1.setText("Mode: Normal");
-                Toast.makeText(MainActivity.this, "Normal Mode", Toast.LENGTH_LONG).show();
+            public void onClick(View view) {
+                try {
+                    String data = "";
+                    int roll = Integer.parseInt(etSerachRoll.getText().toString());
+                    String[] col = {DatabaseHelper.COL_ROLL, DatabaseHelper.COL_NAME, DatabaseHelper.COL_BRANCH,
+                            DatabaseHelper.COL_MARKS, DatabaseHelper.COL_PER};
+                    
+                    Cursor c = db.query(DatabaseHelper.TABLE_NAME, col, DatabaseHelper.COL_ROLL + "=?",
+                            new String[]{String.valueOf(roll)}, null, null, null);
+                    
+                    if (c.moveToFirst()) {
+                        data = "Roll: " + c.getInt(0) + "\nName: " + c.getString(1) + 
+                               "\nBranch: " + c.getString(2) + "\nMarks: " + c.getInt(3) + 
+                               "\nPer: " + c.getFloat(4);
+                        Toast.makeText(MainActivity.this, data, Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(MainActivity.this, "No record found", Toast.LENGTH_LONG).show();
+                    }
+                    c.close();
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
+        btnDelete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                try {
+                    int roll = Integer.parseInt(etSerachRoll.getText().toString());
+                    int i = db.delete(DatabaseHelper.TABLE_NAME, DatabaseHelper.COL_ROLL + "=?",
+                            new String[]{String.valueOf(roll)});
+                    if (i > 0) {
+                        Toast.makeText(getApplicationContext(), "Deleted student", Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(getApplicationContext(), "Record not found", Toast.LENGTH_LONG).show();
+                    }
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                }
             }
         });
     }
 }
-
